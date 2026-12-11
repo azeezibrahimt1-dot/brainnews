@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainNews SPORTS — Live Scores, Headlines, Video & Standings</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+<body>
+
+  <!-- LIVE SCORE TICKER -->
+  <div class="score-strip" id="scoreStrip" aria-label="Live Scores">
+    <div class="score-strip-label">
+      <span>BrainNews Scores</span>
+      <button type="button" class="refresh-btn" id="refreshScoresBtn" title="Refresh scores">↻ Sync</button>
+    </div>
+    <div class="strip-status-msg" id="scoreLoadingMsg">Loading live scoreboard...</div>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" id="brandHome">
+        <span class="brand-badge">BrainNews</span>
+        <span>SPORTS</span>
+      </a>
+
+      <nav class="sport-nav" id="sportNav" aria-label="Sports Categories">
+        <button type="button" class="sport-btn active" data-sport="All">Top Headlines</button>
+        <button type="button" class="sport-btn" data-sport="Basketball">Basketball</button>
+        <button type="button" class="sport-btn" data-sport="Football">Football</button>
+        <button type="button" class="sport-btn" data-sport="Soccer">Soccer</button>
+        <button type="button" class="sport-btn" data-sport="Baseball">Baseball</button>
+        <button type="button" class="sport-btn" data-sport="Tennis">Tennis</button>
+        <button type="button" class="sport-btn" data-sport="Motorsports">Motorsports</button>
+      </nav>
+
+      <div class="nav-actions">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search teams, news..."
+          aria-label="Search news"
+        />
+        <button type="button" class="watch-pill" id="openWatchBtn">BrainNews Live+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DATA SOURCE STATUS BAR -->
+  <div class="feed-banner">
+    <span class="status-badge" id="feedStatus">
+      <span class="dot"></span>
+      <span>Connecting to live sports wire...</span>
+    </span>
+    <span id="lastUpdated"></span>
+  </div>
+
+  <!-- MAIN 3-COLUMN LAYOUT -->
+  <main class="page-container">
+    <!-- LEFT COLUMN -->
+    <aside class="left-rail">
+      <section class="panel">
+        <h2 class="panel-title">
+          <span>News Wire</span>
+          <span class="accent-dot">●</span>
+        </h2>
+        <div id="newsWire">
+          <div class="skeleton" style="height: 160px;"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Quick Picks</h2>
+        <div class="wire-item">
+          <div class="wire-tag">Power Rankings</div>
+          <button
+            type="button"
+            class="wire-headline"
+            data-modal-cat="Power Rankings"
+            data-modal-title="Contenders Surge Before Midseason"
+            data-modal-body="Teams at the top of the BrainNews Power Index separated themselves this week with road wins and dominant defensive stretches."
+          >
+            Top 10 shakeup after statement weekend
+          </button>
+        </div>
+        <div class="wire-item">
+          <div class="wire-tag">Injury Report</div>
+          <button
+            type="button"
+            class="wire-headline"
+            data-modal-cat="Injury Report"
+            data-modal-title="Key Starters Cleared for Midweek Slate"
+            data-modal-body="Medical staffs across major leagues issued fresh updates ahead of midweek matchups, with several key returnees expected to log regular minutes."
+          >
+            Key starters cleared for midweek slate
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER COLUMN -->
+    <section id="top">
+      <article class="hero-card" id="heroCard">
+        <div class="skeleton" style="height: 340px;"></div>
+      </article>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="right-rail">
+      <section class="panel">
+        <h2 class="panel-title">
+          <span>League Standings</span>
+          <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary);">BrainNews Div</span>
+        </h2>
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th class="num">W</th>
+              <th class="num">L</th>
+              <th class="num">PCT</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody">
+            <tr><td colspan="4"><div class="skeleton" style="height: 120px;"></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">BrainNews Originals & Clips</h2>
+        <div id="videoList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ARTICLE / STREAM MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="category-pill" id="modalCategory">BrainNews SPORTS</span>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
